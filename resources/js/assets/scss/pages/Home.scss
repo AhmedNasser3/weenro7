@@ -1,0 +1,1125 @@
+// pages/HomePage.scss - الكود الكامل محدث مع اللغات والدول في الموبايل جمب الـ hamburger
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap");
+
+:root {
+    --navy: #22295c;
+    --white: #ffffff;
+    --gold: #f3ae46;
+    --sand: #eaddbe;
+    --surface: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.78);
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --hero-n-overlay: rgba(34, 41, 92, 0.72);
+    --radius-btn: 16px;
+    --radius-card: 22px;
+    --radius-input: 14px;
+}
+
+* {
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.weenMainWrapper {
+    position: relative;
+    z-index: 10000 !important;
+
+    .weenMaxContainer {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 32px;
+        position: relative;
+        z-index: 10001 !important;
+
+        &.weenNavContainer,
+        &.weenHeroContainer,
+        &.weenBlockContainer,
+        &.weenFooterContainer {
+            max-width: 1440px;
+        }
+
+        @media (max-width: 1024px) {
+            padding: 0 24px;
+        }
+
+        @media (max-width: 768px) {
+            padding: 0 16px;
+        }
+
+        @media (max-width: 480px) {
+            padding: 0 12px;
+        }
+    }
+
+    /* Header - FULL RESPONSIVE */
+    .weenTopNav {
+        position: fixed; /* بدل sticky */
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10000 !important;
+        padding: 16px 0;
+        width: 100%; /* عشان تغطي العرض كامل */
+
+        .weenNavContent {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            position: relative;
+            z-index: 10001 !important;
+
+            .weenLogo {
+                img {
+                    width: 130px;
+                    height: auto;
+
+                    @media (max-width: 480px) {
+                        width: 110px;
+                    }
+                }
+            }
+
+            /* Desktop Navigation */
+            .weenMainMenu {
+                display: flex;
+                gap: 32px;
+                align-items: center;
+                position: relative;
+                z-index: 10002 !important;
+
+                .weenMenuLink {
+                    color: var(--text-secondary);
+                    text-decoration: none;
+                    font-size: 16px;
+                    font-weight: 500;
+                    padding: 8px 0;
+                    transition: all 0.3s ease;
+                    position: relative;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        bottom: 0;
+                        left: 50%;
+                        width: 0;
+                        height: 2px;
+                        background: var(--gold);
+                        transition: all 0.3s ease;
+                        transform: translateX(-50%);
+                    }
+
+                    &:hover {
+                        color: var(--white);
+
+                        &::after {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+
+            /* Desktop Actions */
+            .weenNavActionsDesktop {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                position: relative;
+                z-index: 10002 !important;
+
+                .weenQuickSearch {
+                    background: var(--surface);
+                    border: 1px solid var(--border);
+                    border-radius: 12px;
+                    padding: 8px 16px;
+                    font-size: 14px;
+                    color: var(--text-muted);
+                    min-width: 120px;
+                    white-space: nowrap;
+                    transition: all 0.3s;
+
+                    &:hover {
+                        background: var(--border-strong);
+                    }
+                }
+
+                .weenLangToggle,
+                .weenLoginBtn {
+                    background: transparent;
+                    border: 1px solid var(--border);
+                    color: var(--text-secondary);
+                    font-size: 14px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    padding: 10px 20px;
+                    border-radius: 12px;
+                    transition: all 0.3s;
+                    white-space: nowrap;
+
+                    &:hover {
+                        background: var(--surface);
+                        color: var(--white);
+                        border-color: var(--border-strong);
+                    }
+                }
+
+                /* Country Selector - Desktop */
+                .weenCountrySelector {
+                    position: relative;
+                    z-index: 10003 !important;
+
+                    .weenCountryBtn {
+                        background: var(--surface);
+                        border: 1px solid var(--border);
+                        color: var(--text-secondary);
+                        padding: 10px 16px;
+                        border-radius: 12px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        transition: all 0.3s;
+                        white-space: nowrap;
+
+                        .weenDropdownArrow {
+                            width: 10px;
+                            height: 10px;
+                            border-right: 2px solid var(--text-secondary);
+                            border-bottom: 2px solid var(--text-secondary);
+                            transform: rotate(45deg);
+                            transition: all 0.3s;
+                            margin-left: 4px;
+                            flex-shrink: 0;
+                        }
+
+                        &:hover {
+                            background: var(--border-strong);
+                            color: var(--white);
+                            border-color: var(--border-strong);
+                        }
+                    }
+
+                    .weenCountryDropdown {
+                        position: absolute;
+                        top: 100%;
+                        right: 0;
+                        background: var(--navy);
+                        border: 1px solid var(--border-strong);
+                        border-radius: 12px;
+                        min-width: 200px;
+                        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+                        z-index: 10004 !important;
+                        opacity: 1;
+                        visibility: visible;
+                        transform: translateY(0);
+                        transition: all 0.3s ease;
+
+                        .weenCountryOption {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            width: 100%;
+                            padding: 12px 16px;
+                            border: none;
+                            background: none;
+                            color: var(--white);
+                            text-align: right;
+                            font-size: 14px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+
+                            &:hover {
+                                background: var(--surface);
+                                padding-right: 20px;
+                            }
+                        }
+                    }
+                }
+            }
+
+            /* Mobile Actions - جمب الـ hamburger */
+            .weenMobileActions {
+                display: none;
+                align-items: center;
+                gap: 12px;
+                position: relative;
+                z-index: 10002 !important;
+
+                .weenMobileLangToggle,
+                .weenMobileLoginBtn {
+                    background: transparent;
+                    border: 1px solid var(--border);
+                    color: var(--text-secondary);
+                    font-size: 14px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    padding: 8px 16px;
+                    border-radius: 12px;
+                    transition: all 0.3s;
+                    white-space: nowrap;
+
+                    &:hover {
+                        background: var(--surface);
+                        color: var(--white);
+                        border-color: var(--border-strong);
+                    }
+                }
+
+                .weenMobileCountrySelector {
+                    position: relative;
+
+                    .weenMobileCountryBtn {
+                        background: var(--surface);
+                        border: 1px solid var(--border);
+                        color: var(--text-secondary);
+                        padding: 8px 12px;
+                        border-radius: 12px;
+                        font-size: 14px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        transition: all 0.3s;
+                        white-space: nowrap;
+
+                        .weenDropdownArrow {
+                            width: 10px;
+                            height: 10px;
+                            border-right: 2px solid var(--text-secondary);
+                            border-bottom: 2px solid var(--text-secondary);
+                            transform: rotate(45deg);
+                            transition: all 0.3s;
+                            margin-left: 4px;
+                            flex-shrink: 0;
+                        }
+
+                        &:hover {
+                            background: var(--border-strong);
+                            color: var(--white);
+                            border-color: var(--border-strong);
+                        }
+                    }
+
+                    .weenMobileCountryDropdown {
+                        position: absolute;
+                        top: 120%;
+                        right: 0;
+                        background: var(--navy);
+                        border: 1px solid var(--border-strong);
+                        border-radius: 12px;
+                        min-width: 220px;
+                        max-width: 220px; /* حد أقصى للمساحة */
+                        width: max-content; /* ياخد المساحة الفعلية بس */
+                        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+                        z-index: 10004 !important;
+                        padding: 4px 0; /* مسافة بين الخيارات */
+                        overflow: hidden; /* يقص أي محتوى زيادة */
+                        transform: translateX(135px);
+                        /* منع التجاوز خارج الـ viewport */
+                        transform-origin: top right;
+
+                        .weenMobileCountryOptionSquare {
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                            width: 100%;
+                            padding: 12px 16px 12px 20px; /* padding أكبر على اليمين للـ RTL */
+                            border: none;
+                            background: none;
+                            color: var(--white);
+                            text-align: right;
+                            font-size: 14px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                            border-radius: 8px;
+                            white-space: nowrap; /* منع التفاف النص */
+                            box-sizing: border-box;
+
+                            &:hover {
+                                background: var(--surface);
+                            }
+
+                            &.active {
+                                background: var(--gold);
+                                color: var(--navy);
+                            }
+
+                            .weenCountrySquareFlag {
+                                font-size: 20px;
+                                flex-shrink: 0;
+                                min-width: 32px; /* عرض ثابت للـ flag */
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            }
+
+                            .weenCountrySquareInfo {
+                                display: flex;
+                                flex-direction: column;
+                                flex: 1;
+                                align-items: flex-end;
+                                min-width: 0; /* يسمح بتصغير المحتوى */
+
+                                .weenShort {
+                                    font-size: 14px;
+                                    font-weight: 700;
+                                    overflow: hidden;
+                                    text-overflow: ellipsis;
+                                }
+
+                                .weenName {
+                                    font-size: 13px;
+                                    color: var(--text-secondary);
+                                    overflow: hidden;
+                                    text-overflow: ellipsis;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            /* Mobile Hamburger Menu */
+            .weenMobileToggle {
+                display: none;
+                flex-direction: column;
+                width: 32px;
+                height: 32px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 6px;
+                gap: 4px;
+                z-index: 10001 !important;
+
+                .weenHamburgerLine {
+                    width: 100%;
+                    height: 3px;
+                    background: var(--white);
+                    border-radius: 2px;
+                    transition: all 0.3s ease;
+                    transform-origin: center;
+
+                    &.line2 {
+                        opacity: 1;
+                    }
+
+                    &.open {
+                        &.line1 {
+                            transform: rotate(45deg) translate(6px, 6px);
+                        }
+
+                        &.line2 {
+                            opacity: 0;
+                        }
+
+                        &.line3 {
+                            transform: rotate(-45deg) translate(7px, -6px);
+                        }
+                    }
+                }
+            }
+        }
+
+        /* Mobile Menu Overlay */
+        .weenMobileOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999 !important;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Mobile Menu Dropdown */
+        .weenMobileMenu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            max-width: 90vw;
+            height: 100vh;
+            background: var(--navy);
+            z-index: 999999999999 !important;
+            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+
+            &.open {
+                right: 0;
+            }
+
+            .weenMobileMenuInner {
+                padding: 100px 24px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                height: 100%;
+
+                .weenMobileMenuLink {
+                    color: var(--white);
+                    text-decoration: none;
+                    font-size: 18px;
+                    font-weight: 600;
+                    padding: 16px 0;
+                    border-bottom: 1px solid var(--border);
+                    transition: all 0.3s;
+
+                    &:hover {
+                        color: var(--gold);
+                        padding-left: 12px;
+                    }
+                }
+
+                .weenMobileMenuActions {
+                    margin-top: auto;
+                    padding-top: 24px;
+                    border-top: 1px solid var(--border);
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+
+                    .weenMobileLangToggle,
+                    .weenMobileLoginBtn {
+                        background: var(--surface);
+                        border: 1px solid var(--border);
+                        color: var(--white);
+                        padding: 16px;
+                        border-radius: 12px;
+                        font-size: 16px;
+                        font-weight: 500;
+                        text-align: center;
+                        transition: all 0.3s;
+
+                        &:hover {
+                            background: var(--gold);
+                            color: var(--navy);
+                            transform: translateY(-2px);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* Mobile Country Selector Bar */
+    .weenMobileCountryBar {
+        display: none;
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 1200px) {
+        .weenTopNav {
+            .weenNavContent {
+                .weenMainMenu {
+                    gap: 24px;
+                }
+
+                .weenNavActionsDesktop {
+                    gap: 12px;
+
+                    .weenQuickSearch {
+                        min-width: 100px;
+                        font-size: 13px;
+                        padding: 6px 12px;
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .weenTopNav {
+            .weenNavContent {
+                .weenLogo img {
+                    width: 120px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        .weenTopNav {
+            .weenNavContent {
+                /* Hide Desktop Elements */
+                .weenMainMenu,
+                .weenNavActionsDesktop {
+                    display: none;
+                }
+
+                /* Show Mobile Elements */
+                .weenMobileActions {
+                    display: flex;
+                }
+
+                .weenMobileToggle {
+                    display: flex;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 480px) {
+        .weenTopNav {
+            padding: 12px 0;
+
+            .weenNavContent {
+                gap: 16px;
+
+                .weenLogo img {
+                    width: 100px;
+                }
+
+                .weenMobileToggle {
+                    width: 28px;
+                    height: 28px;
+                    padding: 4px;
+                    gap: 3px;
+
+                    .weenHamburgerLine {
+                        height: 2.5px;
+                    }
+                }
+
+                .weenMobileActions {
+                    gap: 8px;
+
+                    .weenMobileLangToggle,
+                    .weenMobileLoginBtn {
+                        padding: 6px 12px;
+                        font-size: 13px;
+                    }
+
+                    .weenMobileCountrySelector {
+                        .weenMobileCountryBtn {
+                            padding: 6px 10px;
+                            font-size: 13px;
+                        }
+                    }
+                }
+            }
+
+            .weenMobileMenu {
+                width: 280px;
+
+                .weenMobileMenuInner {
+                    padding: 80px 20px 20px;
+                }
+            }
+        }
+    }
+
+    /* Hero Section */
+    .weenHeroZone {
+        height: 80vh;
+        min-height: 600px;
+        position: relative;
+        z-index: 1000 !important;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+
+        @media (max-width: 768px) {
+            height: 70vh;
+            min-height: 500px;
+        }
+
+        @media (max-width: 480px) {
+            height: 65vh;
+            min-height: 450px;
+        }
+
+        .weenHeroBg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+
+        .weenHeroShade {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+        }
+
+        .weenHeroCore {
+            position: relative;
+            z-index: 1001 !important;
+            max-width: 900px;
+            text-align: center;
+
+            .weenHeroHeadline {
+                font-size: 48px;
+                font-weight: 700;
+                line-height: 1.2;
+                margin-bottom: 24px;
+                letter-spacing: -0.02em;
+                color: #ffff;
+
+                @media (max-width: 768px) {
+                    font-size: 36px;
+                }
+
+                @media (max-width: 480px) {
+                    font-size: 28px;
+                    margin-bottom: 20px;
+                }
+            }
+
+            .weenHeroTagline {
+                font-size: 20px;
+                font-weight: 400;
+                line-height: 1.6;
+                margin-bottom: 40px;
+                color: var(--text-secondary);
+
+                @media (max-width: 480px) {
+                    font-size: 16px;
+                    margin-bottom: 32px;
+                }
+            }
+
+            .weenHeroButtons {
+                display: flex;
+                gap: 16px;
+                justify-content: center;
+                margin-bottom: 48px;
+                flex-wrap: wrap;
+                position: relative;
+                z-index: 1002 !important;
+
+                @media (max-width: 768px) {
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 12px;
+                }
+
+                @media (max-width: 480px) {
+                    margin-bottom: 32px;
+                }
+            }
+
+            .weenHeroSearchBox {
+                max-width: 560px;
+                margin: 0 auto;
+                position: relative;
+                z-index: 1002 !important;
+
+                @media (max-width: 480px) {
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+
+    /* Buttons */
+    .weenMainBtn,
+    .weenAltBtn {
+        height: 52px;
+        border-radius: var(--radius-btn);
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        padding: 0 24px;
+        position: relative;
+        z-index: 1002 !important;
+
+        &.weenBigBtn {
+            padding: 0 48px;
+            min-width: 200px;
+        }
+
+        @media (max-width: 768px) {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        @media (max-width: 480px) {
+            height: 48px;
+            font-size: 15px;
+            padding: 0 20px;
+        }
+    }
+
+    .weenMainBtn {
+        background: var(--gold);
+        color: var(--navy);
+
+        &:hover {
+            background: #e39f3b;
+            transform: translateY(-2px);
+        }
+
+        &:focus {
+            outline: 2px solid rgba(243, 174, 70, 0.45);
+        }
+    }
+
+    .weenAltBtn {
+        background: var(--sand);
+        color: var(--navy);
+
+        &:hover {
+            background: #e0d0ae;
+        }
+
+        &:focus {
+            outline: 2px solid rgba(234, 221, 190, 0.5);
+        }
+    }
+
+    /* Search Input */
+    .weenSearchField {
+        width: 500px;
+        height: 56px;
+        border-radius: 18px;
+        background: var(--surface);
+        border: 1px solid #eeeeeed0;
+        color: var(--text-primary);
+        font-size: 16px;
+        padding: 0 24px;
+        transition: all 0.3s;
+        position: relative;
+        z-index: 1002 !important;
+
+        &::placeholder {
+            color: var(--text-muted);
+        }
+
+        &:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(243, 174, 70, 0.2);
+        }
+
+        @media (max-width: 480px) {
+            height: 50px;
+            font-size: 15px;
+            padding: 0 20px;
+            width: 350px;
+        }
+    }
+
+    /* Block Sections */
+    .weenBlockZone {
+        padding: 96px 0;
+        position: relative;
+        z-index: 1000 !important;
+        isolation: isolate;
+
+        @media (max-width: 768px) {
+            padding: 64px 0;
+        }
+
+        @media (max-width: 480px) {
+            padding: 48px 0;
+        }
+    }
+
+    .weenBlockTitle {
+        font-size: 32px;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 64px;
+        letter-spacing: -0.02em;
+        position: relative;
+        z-index: 1001 !important;
+        color: #ffff;
+
+        @media (max-width: 768px) {
+            font-size: 28px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 24px;
+            margin-bottom: 32px;
+        }
+    }
+
+    .weenCardMatrix {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 32px;
+        justify-items: center;
+        position: relative;
+        z-index: 1002 !important;
+
+        @media (max-width: 1024px) {
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+        @media (max-width: 480px) {
+            gap: 16px;
+            grid-template-columns: 1fr;
+        }
+
+        .weenCard {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            width: 100%;
+            max-width: 300px;
+            position: relative;
+            z-index: 1003 !important;
+
+            &:hover {
+                transform: translateY(-8px) scale(1.03);
+                border-color: var(--border-strong);
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            }
+
+            .weenCardVisual {
+                width: 100%;
+                height: 180px;
+                position: relative;
+                background: linear-gradient(135deg, #3a4a7a 0%, #2a365a 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: var(--radius-card) var(--radius-card) 0 0;
+
+                @media (max-width: 768px) {
+                    height: 140px;
+                }
+
+                .weenCardIcon {
+                    font-size: 48px;
+                    font-weight: 700;
+                    color: var(--gold);
+                    position: relative;
+                    z-index: 1004 !important;
+
+                    @media (max-width: 768px) {
+                        font-size: 36px;
+                    }
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 12px;
+                        object-fit: cover;
+                        border: 2px solid rgba(255, 255, 255, 0.3);
+                    }
+                }
+
+                .weenDealTag {
+                    position: absolute;
+                    top: 16px;
+                    left: 16px;
+                    background: linear-gradient(135deg, #ff4444, #cc3333);
+                    color: var(--white);
+                    padding: 8px 12px;
+                    border-radius: 20px;
+                    font-size: 13px;
+                    font-weight: 700;
+                    min-width: 60px;
+                    text-align: center;
+                    z-index: 1004 !important;
+
+                    @media (max-width: 768px) {
+                        top: 12px;
+                        left: 12px;
+                        padding: 6px 10px;
+                        font-size: 12px;
+                    }
+                }
+            }
+
+            .weenCardBody {
+                padding: 24px 20px 20px;
+                position: relative;
+                z-index: 1004 !important;
+                background:
+                    linear-gradient(
+                        145deg,
+                        rgba(255, 255, 255, 0.12),
+                        rgba(238, 238, 238, 0.04)
+                    ),
+                    rgba(235, 235, 235, 0.08);
+                backdrop-filter: blur(20px);
+                @media (max-width: 768px) {
+                    padding: 20px 16px 16px;
+                }
+
+                .weenCardHeading {
+                    font-size: 20px;
+                    font-weight: 600;
+                    margin-bottom: 12px;
+                    color: var(--text-primary);
+                    line-height: 1.3;
+                }
+
+                .weenCardLabel {
+                    background: var(--surface);
+                    color: var(--text-secondary);
+                    padding: 6px 14px;
+                    border-radius: 12px;
+                    font-size: 13px;
+                    display: inline-block;
+                }
+            }
+        }
+    }
+
+    .weenFooterZone {
+        background: var(--navy);
+        padding: 48px 0 24px;
+        text-align: center;
+        color: var(--text-muted);
+        border-top: 1px solid var(--border);
+        position: relative;
+        z-index: 1000 !important;
+
+        @media (max-width: 480px) {
+            padding: 32px 0 16px;
+        }
+    }
+
+    /* MODALS - Z-Index عالي جداً */
+    .weenModalOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 999999 !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(8px);
+        animation: weenModalFadeIn 0.3s ease-out;
+    }
+
+    .weenModal {
+        background: var(--navy);
+        border-radius: 24px;
+        padding: 40px;
+        max-width: 500px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        animation: weenModalSlideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        position: relative;
+        z-index: 9999999 !important;
+    }
+
+    .weenModalContent {
+        text-align: center;
+    }
+
+    .weenModalTitle {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--white);
+    }
+
+    .weenModalText {
+        font-size: 16px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 32px;
+    }
+
+    .weenWhatsAppBtn {
+        margin-bottom: 16px !important;
+    }
+
+    .weenCloseBtn {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+
+        &:hover {
+            background: var(--surface);
+            color: var(--white);
+        }
+    }
+
+    @keyframes weenModalFadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes weenModalSlideIn {
+        from {
+            opacity: 0;
+            transform: scale(0.8) translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .weenModal {
+            padding: 24px;
+            margin: 20px;
+        }
+
+        .weenModalTitle {
+            font-size: 24px;
+        }
+    }
+
+    @keyframes weenFadeRise {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .weenBlockZone {
+        animation: weenFadeRise 0.8s ease-out;
+    }
+
+    /* Home component تحت كل حاجة */
+    .weenInnerZone {
+        position: relative;
+        z-index: 1 !important;
+    }
+}

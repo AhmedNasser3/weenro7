@@ -1,0 +1,632 @@
+// CSS Variables للثيم
+:root {
+    --bg-primary: #141c53;
+    --accent: #172d35;
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.75);
+    --text-muted: rgba(255, 255, 255, 0.55);
+    --radius-lg: 22px;
+    --radius: 16px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+// Main Container
+.aurora-main {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+    &.aurora-rtl {
+        direction: rtl;
+        text-align: right;
+    }
+
+    &.aurora-ltr {
+        direction: ltr;
+        text-align: left;
+    }
+}
+
+// Background Layers - محدث بالصور الجديدة
+.nebula-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+.cosmic-veil {
+    position: fixed;
+    inset: 0;
+    background: center / cover no-repeat url("/images/bg3.png");
+    z-index: -1; // 👈 تحت كل حاجة
+}
+
+@media screen and (max-width: 729px) {
+    .cosmic-veil {
+        background-image: url("/images/bg1.png");
+    }
+}
+
+// الـ Overlay الأصلي
+.shadow-mantle {
+    position: absolute;
+    inset: 0;
+    background: rgba(32, 40, 92, 0.72);
+    z-index: -1;
+}
+
+// الـ Texture الخفيفة الجديدة
+.stellar-dust {
+    position: absolute;
+    inset: 0;
+    background:
+        center / cover no-repeat url("/images/background-texture.avif"),
+        transparent;
+    opacity: 0.15;
+    z-index: 3;
+}
+
+// النجوم
+.starfield-drift {
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+    mix-blend-mode: screen;
+    z-index: 4;
+}
+
+// Glow Effects - محسّن وزود الشدة
+.aurora-glow-north,
+.aurora-glow-south {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(3.5rem);
+}
+
+.aurora-glow-north {
+    top: -10rem;
+    left: -10rem;
+    width: 26.25rem;
+    height: 26.25rem;
+    background: var(--accent);
+    opacity: 0.35;
+    z-index: 5;
+}
+
+.aurora-glow-south {
+    bottom: -13rem;
+    right: -13rem;
+    width: 32.5rem;
+    height: 32.5rem;
+    background: var(--accent);
+    opacity: 0.25;
+    z-index: 5;
+}
+
+.galaxy-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+
+    @media (min-width: 640px) {
+        padding: 0 1.5rem;
+    }
+    @media (min-width: 1024px) {
+        padding: 0 2rem;
+    }
+}
+
+// Hero Section
+.phoenix-hero {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto 4rem;
+    padding-top: 3rem;
+
+    @media (min-width: 640px) {
+        padding-top: 4rem;
+    }
+}
+
+.quantum-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    border-radius: 9999px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.08);
+}
+
+.titan-title {
+    margin-top: 1.5rem;
+    font-size: 5rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.25),
+        0 0 24px rgba(13, 65, 83, 0.35),
+        0 0 36px rgba(6, 23, 78, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nebula-description {
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+
+    @media (min-width: 640px) {
+        font-size: 1.25rem;
+    }
+}
+
+.supernova-cta {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.vortex-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2rem;
+    min-height: 3rem;
+    border-radius: var(--radius);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+
+    &.primary {
+        background: #ffca39;
+        color: var(--text-primary);
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        font-size: 1.3rem;
+        font-weight: 800;
+
+        &.pulsar-glow {
+            box-shadow:
+                0 0 28px rgba(255, 217, 0, 0.4),
+                var(--shadow);
+            transition: all 0.3s ease;
+
+            &:hover {
+                box-shadow:
+                    0 0 55px rgba(65, 43, 1, 0.75),
+                    0 12px 35px rgba(112, 69, 4, 0.6);
+                transform: translateY(-2px) scale(1.02);
+            }
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(4, 21, 95, 0.5);
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+
+            &::before {
+                left: 100%;
+            }
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+.orbit-hint {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.08);
+}
+
+// Contacts Section
+.portal-contacts {
+    max-width: 56rem;
+    margin: 0 auto 4rem;
+}
+
+.beacon-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-lg);
+
+    @media (min-width: 640px) {
+        padding: 1.5rem;
+    }
+}
+
+.radiance-icon {
+    flex-shrink: 0;
+}
+
+.spectrum-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.beacon-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.25),
+        0 0 16px rgba(7, 15, 65, 0.3),
+        0 0 24px rgba(0, 175, 239, 0.15);
+}
+
+.frequency-text {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+.rift-btn {
+    margin-top: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.2),
+        0 0 12px rgba(0, 175, 239, 0.25),
+        0 0 20px rgba(0, 175, 239, 0.12);
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        text-shadow:
+            0 0 12px rgba(255, 255, 255, 0.35),
+            0 0 24px rgba(0, 175, 239, 0.45),
+            0 0 36px rgba(0, 175, 239, 0.25);
+        box-shadow:
+            0 0 20px rgba(0, 175, 239, 0.3),
+            0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    background: #f3ae46;
+    color: #22295c;
+    font-weight: 700;
+}
+
+.holo-qr {
+    flex-shrink: 0;
+}
+
+.matrix-container {
+    background: white;
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+
+.quantum-matrix {
+    width: 120px;
+}
+
+// Lead Form
+.stargate-form {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-lg);
+
+    @media (min-width: 640px) {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.warp-field {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    border-radius: var(--radius);
+    font-size: 1rem;
+
+    &::placeholder {
+        color: var(--text-muted);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(0, 175, 239, 0.1);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.hyperspace-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--text-primary);
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+
+    &:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(4, 67, 90, 0.4);
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.transmission-status {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.08);
+
+    .signal-success {
+        color: var(--text-secondary);
+        text-shadow: 0 0 6px rgba(255, 255, 255, 0.15);
+    }
+
+    .distortion-error {
+        color: #ff6b6b;
+        text-shadow: 0 0 6px rgba(255, 107, 107, 0.3);
+    }
+}
+
+// Footer
+.cosmic-footer {
+    max-width: 72rem;
+    margin: 0 auto;
+    text-align: center;
+    padding: 2.5rem 1rem 3rem;
+
+    @media (min-width: 640px) {
+        padding: 3rem 1rem 4rem;
+    }
+}
+
+.stellar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.lunar-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.08);
+
+    &:hover {
+        opacity: 0.9;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+    }
+}
+
+.nova-separator {
+    opacity: 0.5;
+}
+
+// Footer Contact Form
+.interstellar-contact {
+    max-width: 28rem;
+    margin: 0 auto 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+
+    h4 {
+        margin: 0 0 1.25rem 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        text-shadow:
+            0 0 12px rgba(255, 255, 255, 0.2),
+            0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.quantum-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.field-cluster {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.plasma-input {
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(8px);
+    color: var(--text-primary);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+
+    &::placeholder {
+        color: var(--text-muted);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow:
+            0 0 0 3px rgba(0, 175, 239, 0.15),
+            0 4px 12px rgba(0, 175, 239, 0.1);
+        background: rgba(255, 255, 255, 0.08);
+    }
+}
+
+.singularity-btn {
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent), #f3ae46);
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+    background: #f3ae46;
+    color: #22295c;
+    font-size: 18px;
+    font-weight: 600;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent
+        );
+        transition: left 0.5s ease;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            0 8px 25px rgba(239, 183, 0, 0.4),
+            0 0 25px rgba(223, 239, 0, 0.35);
+        text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+
+        &::before {
+            left: 100%;
+        }
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.void-message {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+// RTL fixes
+[dir="rtl"] .beacon-card {
+    flex-direction: row-reverse;
+}
+
+// Responsive للفوتر
+@media (max-width: 640px) {
+    .interstellar-contact {
+        margin: 0 1rem 1.5rem;
+        padding: 1.25rem;
+    }
+}
+
+// Glow للآيقونات - أبيض لامع ✨
+.radiance-icon svg {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4))
+        drop-shadow(0 0 12px rgba(255, 255, 255, 0.2));
+    transition: filter 0.3s ease;
+}
+
+.radiance-icon svg:hover {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6))
+        drop-shadow(0 0 24px rgba(255, 255, 255, 0.35))
+        drop-shadow(0 0 36px rgba(0, 175, 239, 0.2));
+}
+
+// تأكد إن كل الـ fills بتبقى أبيض
+.radiance-icon svg path[fill] {
+    fill: white !important;
+    fill-opacity: 0.95 !important;
+}
+
+.radiance-icon svg path[stroke] {
+    stroke: white !important;
+    stroke-opacity: 0.95 !important;
+}

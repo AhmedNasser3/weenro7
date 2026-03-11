@@ -1,0 +1,56 @@
+{
+    "ar": {
+        "badge": "قريبًا",
+        "title": "وين أروح؟",
+        "subtitle1": "منصة كويتية جديدة تنظّم خياراتك",
+        "subtitle2": "وتصنع لك يوم مختلف.",
+        "cta": "تواصل معنا الآن",
+        "helper": "أو اترك رقمك/إيميلك ونبلغك وقت الإطلاق.",
+        "cards": {
+            "waTitle": "تواصل معنا",
+            "emailAction": "أرسل بريد"
+        },
+        "lead": {
+            "placeholder": "رقمك أو إيميلك",
+            "button": "علّمني أول ما نطلق",
+            "note": "بدون إزعاج — تقدر تلغي بأي وقت.",
+            "success": "تم استلام بياناتك ✅",
+            "error": "صار خطأ. جرّب مرة ثانية."
+        },
+        "footer": {
+            "terms": "الشروط والأحكام",
+            "privacy": "سياسة الخصوصية ",
+            "cookies": "من نحن",
+            "hours": "نرد عليك بأقرب وقت خلال ساعات العمل."
+        },
+        "langSwitch": "EN"
+    },
+    "en": {
+        "badge": "Coming Soon",
+        "title": "Ween Aro7",
+        "subtitle1": "A smart platform to help you decide where to go in Kuwait — easily.",
+        "subtitle2": "",
+        "cta": "Contact us now",
+        "helper": "Or leave your phone/email and we'll notify you at launch.",
+        "cards": {
+            "waTitle": "Contact us",
+            "callTitle": "Call now",
+            "emailTitle": "Email us",
+            "emailAction": "Send email"
+        },
+        "lead": {
+            "placeholder": "Your phone or email",
+            "button": "Notify me at launch",
+            "note": "No spam — unsubscribe anytime.",
+            "success": "Received ✅",
+            "error": "Something went wrong. Try again."
+        },
+        "footer": {
+            "terms": "Terms",
+            "privacy": "Privacy",
+            "cookies": "About",
+            "hours": "We respond as soon as possible during working hours."
+        },
+        "langSwitch": "AR"
+    }
+}
