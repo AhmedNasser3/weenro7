@@ -5,7 +5,9 @@ import { AuthProvider } from "./src/contexts/AuthContext";
 import HomePage from "./src/pages/HomePage";
 import SignupPage from "./src/pages/Auth/SignupPage";
 import { Routes, Route, Navigate } from "react-router-dom";
-
+import AboutPlatformSection from "./src/pages/components/AboutPlatformSection";
+import "./assets/scss/Main.scss";
+import AboutPage from "./src/pages/AboutPage";
 // ✅ دالة لاستدعاء App من أي مكان
 export function renderApp(containerId: string = "root") {
     const container = document.getElementById(containerId) as HTMLElement;
@@ -34,6 +36,8 @@ export function renderApp(containerId: string = "root") {
                                     path="/signup"
                                     element={<SignupPage />}
                                 />
+
+                                <Route path="/about" element={<AboutPage />} />
                                 <Route path="/login" element={<SignupPage />} />
                                 <Route
                                     path="*"

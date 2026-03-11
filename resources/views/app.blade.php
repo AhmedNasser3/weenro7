@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <!-- Meta Description لكل صفحات الموقع -->
+    <meta name="description" content="اكتشف أفضل الأماكن والتجارب والأنشطة في الكويت مع منصة وين أروح. اعثر بسهولة على المطاعم والمقاهي والأماكن السياحية والأنشطة الترفيهية، وخطط ليومك أو رحلتك باستخدام أدوات ذكية تساعدك على اختيار أفضل الخيارات في الكويت.">
+
     <!-- SEO -->
     <meta name="google-site-verification" content="_r2Y6UgTOozA3l72bRf2vxI6ILtIQzC1J9XyGIEPi6E" />
 

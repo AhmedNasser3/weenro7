@@ -48,7 +48,7 @@
     position: fixed;
     inset: 0;
     background: center / cover no-repeat url("/images/bg3.png");
-    z-index: -1; // 👈 تحت كل حاجة
+    z-index: -100000; // 👈 تحت كل حاجة
 }
 
 @media screen and (max-width: 729px) {

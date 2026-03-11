@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import logo from "../../assets/imgs/weenroo7.png";
 import Home from "./Home";
 import "../../assets/scss/pages/Home.scss";
+import AboutPlatformSection from "./components/AboutPlatformSection";
 
 const HomePage: React.FC = () => {
     const [searchQuery, setSearchQuery] = useState("");
@@ -410,6 +411,7 @@ const HomePage: React.FC = () => {
                     </div>
                 </div>
             </section>
+            <AboutPlatformSection />
 
             {/* Footer */}
             <footer className="weenFooterZone">
